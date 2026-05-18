@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# DriveFleet
 
-## Getting Started
+Live site URL: Add your deployed client URL here.
 
-First, run the development server:
+DriveFleet is a full-stack car rental platform where users can explore cars, book vehicles, and manage their own listings.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Features
+
+- Explore all rental cars with search by car name and filter by car type.
+- View detailed car information including price, seat capacity, location, availability, and description.
+- Secure login and registration with Better Auth, plus protected server APIs using HTTPOnly JWT cookies.
+- Add, update, and delete personal car listings from a private owner dashboard.
+- Book cars with driver preference and special notes, then manage bookings from a private page.
+- Responsive layout for mobile, tablet, and desktop screens.
+
+## Environment Variables
+
+Create `.env.local` from `.env.example`:
+
+```env
+NEXT_PUBLIC_SERVER_URL=http://localhost:5000
+BETTER_AUTH_URL=http://localhost:3000
+BETTER_AUTH_SECRET=replace_with_a_long_random_secret
+MONGODB_URI=your_mongodb_connection_string_here
+GOOGLE_CLIENTID=your_google_client_id_here
+GOOGLE_SECRET=your_google_client_secret_here
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Local Development
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open `http://localhost:3000`.
 
-## Learn More
+## Main Routes
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `/` - home page with banner, available cars, and static sections
+- `/cars` - explore cars with search and filter
+- `/cars/:id` - car details and booking form
+- `/add-car` - private add car page
+- `/my-added-cars` - private owner listing management
+- `/my-bookings` - private booking management
+- `/login` and `/signup` - authentication pages

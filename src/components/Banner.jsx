@@ -1,63 +1,40 @@
-import { Separator } from "@heroui/react";
+import Link from "next/link";
 
 const Banner = () => {
   return (
-    <div className="bg-[url('/assets/Banner.png')] text-white  flex justify-between flex-col items-center  gap-5 h-150">
-      <div className="p-10 text-center flex justify-center flex-col items-center gap-3.5 flex-1">
-        <h1 className="text-7xl">
-          Discover Your <br /> Next Adventure
+    <section className="bg-slate-950 text-white">
+      <div className="mx-auto grid min-h-[560px] max-w-7xl items-center gap-10 px-4 py-16 lg:grid-cols-[1.1fr_0.9fr]">
+      <div className="flex flex-col items-start gap-6">
+        <p className="rounded-full border border-cyan-400/40 px-4 py-1 text-sm text-cyan-200">
+          Premium rentals for everyday journeys
+        </p>
+        <h1 className="max-w-3xl text-5xl font-bold leading-tight md:text-7xl">
+          Rent the right car for every road.
         </h1>
-
-        <p className="text-2xl">
-          Explore breathtaking destinations and create unforgettable memories
-          with our curated travel experiences.
+        <p className="max-w-2xl text-lg leading-8 text-slate-300">
+          Browse available cars, compare rent prices, and book your ride with a clean, secure rental experience.
         </p>
 
         <div className="flex gap-5">
-          <button className="uppercase bg-cyan-500 px-5 py-3 cursor-pointer">
-            Explore Now
-          </button>
-
-          <button className="uppercase px-5 py-3 bg-white/50 cursor-pointer">
-            View Destination
-          </button>
+          <Link href="/cars" className="bg-cyan-500 px-5 py-3 font-semibold text-white">
+            Explore Cars
+          </Link>
+          <Link href="/add-car" className="border border-white/30 px-5 py-3 font-semibold text-white">
+            Add Your Car
+          </Link>
         </div>
       </div>
 
-      <div className=" bg-white/30 flex justify-between gap-5 w-full items-center">
-        <div className="px-3">
-          <h3 className="text-sm">Location</h3>
-          <p className="text-xs">Address, City or Zip</p>
-        </div>
-
-         <Separator variant="tertiary" orientation="vertical" />
-
-        <div>
-          <h3 className="text-sm">Date/Duration</h3>
-          <p className="text-xs">Anytime/3 Days</p>
-        </div>
-
-           <Separator variant="tertiary" orientation="vertical" />
-
-        <div>
-          <h3 className="text-sm">Budget</h3>
-          <p className="text-xs">$0-$3000</p>
-        </div>
-
-           <Separator variant="tertiary" orientation="vertical" />
-
-        <div>
-          <h3 className="text-sm">People</h3>
-          <p className="text-xs">5-10</p>
-        </div>
-
-
-
-        <div className="bg-cyan-500 py-2 px-4">
-          <h3>Search</h3>
-        </div>
+      <div className="grid gap-4 rounded border border-white/10 bg-white/10 p-5">
+        {["SUV for family trips", "Sedan for city rides", "Luxury cars for special days"].map((item) => (
+          <div key={item} className="rounded bg-white p-5 text-slate-950">
+            <h3 className="text-xl font-bold">{item}</h3>
+            <p className="mt-2 text-sm text-slate-600">Flexible pickup, transparent pricing, and secure booking.</p>
+          </div>
+        ))}
       </div>
     </div>
+    </section>
   );
 };
 

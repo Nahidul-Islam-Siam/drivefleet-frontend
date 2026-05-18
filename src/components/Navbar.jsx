@@ -1,62 +1,73 @@
 "use client";
 
 import { authClient } from "@/lib/auth-client";
+import { clearServerSession } from "@/lib/api";
 import { Avatar, Button } from "@heroui/react";
-import Image from "next/image";
 import Link from "next/link";
-import React from "react";
+import React, { useEffect, useRef } from "react";
+import { CarFront } from "lucide-react";
 
 const Navbar = () => {
   const { data: session } = authClient.useSession();
   const user = session?.user;
+  const syncedEmailRef = useRef("");
+
+  useEffect(() => {
+    if (!user?.email || syncedEmailRef.current === user.email) {
+      return;
+    }
+
+    syncedEmailRef.current = user.email;
+    createServerSession(user).catch(() => {
+      syncedEmailRef.current = "";
+    });
+  }, [user]);
 
   const handleSignOut = async () => {
+    await clearServerSession();
     await authClient.signOut();
+    window.location.href = "/";
   };
 
   return (
-  <div className="bg-white py-3">
-      <nav className="flex items-center justify-between max-w-7xl mx-auto">
-      <ul className="flex gap-3">
+  <div className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 px-4 py-3 backdrop-blur">
+      <nav className="mx-auto flex max-w-7xl flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      <Link href="/" className="flex items-center gap-2 text-xl font-bold text-slate-950">
+        <span className="grid h-10 w-10 place-items-center rounded bg-cyan-500 text-white">
+          <CarFront size={22} />
+        </span>
+        DriveFleet
+      </Link>
+
+      <ul className="flex flex-wrap gap-3 text-sm font-medium text-slate-700">
         <li>
           <Link href={"/"}>Home</Link>
         </li>
         <li>
-          <Link href={"/destinations"}>Destinations</Link>
+          <Link href={"/cars"}>Explore Cars</Link>
         </li>
         <li>
           <Link href={"/my-bookings"}>My Bookings</Link>
         </li>
-
         <li>
-          <Link href={"/add-destination"}>Add Destination</Link>
+          <Link href={"/add-car"}>Add Car</Link>
         </li>
       </ul>
 
-      <div>
-        <Image
-          src={"/assets/Wanderlast.png"}
-          height={150}
-          width={150}
-          alt="logo"
-        />
-      </div>
-
-      <ul className="flex items-center gap-3">
-        <li>
-          <Link href={"/profile"}>Profile</Link>
-        </li>
-
+      <ul className="flex flex-wrap items-center gap-3 text-sm font-medium">
         {user ? (
           <>
             <li>
+              <Link href={"/my-added-cars"}>My Added Cars</Link>
+            </li>
+            <li>
               <Avatar>
-                <Avatar.Image referrerPolicy="no-referrer" alt="John Doe" src={user?.image} />
-                <Avatar.Fallback>{user.name.charAt(0)}</Avatar.Fallback>
+                <Avatar.Image referrerPolicy="no-referrer" alt={user.name} src={user?.image} />
+                <Avatar.Fallback>{user.name?.charAt(0) || "U"}</Avatar.Fallback>
               </Avatar>
             </li>
             <li>
-              <Button size="sm" onClick={handleSignOut} variant="danger" className={"rounded-none"}>
+              <Button size="sm" onClick={handleSignOut} variant="danger" className={"rounded"}>
                 Logout
               </Button>
             </li>
@@ -67,7 +78,7 @@ const Navbar = () => {
               <Link href={"/login"}>Login</Link>
             </li>
             <li>
-              <Link href={"/signup"}>Sign Up</Link>
+              <Link href={"/signup"}>Register</Link>
             </li>
           </>
         )}

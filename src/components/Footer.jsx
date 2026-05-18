@@ -1,81 +1,57 @@
+import Link from "next/link";
+
 const Footer = () => {
   return (
-    <footer className="bg-black mt-20 text-gray-400 px-6 md:px-16 py-16">
-      <div className="max-w-7xl mx-auto">
+    <footer className="mt-20 bg-slate-950 px-6 py-16 text-slate-400 md:px-16">
+      <div className="mx-auto max-w-7xl">
         <div className="mb-12">
-          <h1 className="text-6xl md:text-7xl font-bold text-white">
-            Wanderlust
-          </h1>
+          <h1 className="text-5xl font-bold text-white md:text-7xl">DriveFleet</h1>
           <p className="mt-4 max-w-xl">
-            Your gateway to extraordinary travel experiences around the world.
+            Reliable car rentals, simple booking, and owner tools for managing vehicle listings.
           </p>
         </div>
 
-        {/* Grid Section */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
-          {/* Newsletter */}
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-4">
           <div>
-            <h3 className="text-white mb-3 tracking-wide">NEWSLETTER</h3>
-            <p className="mb-4 text-sm">
-              Subscribe for exclusive travel deals and inspiration.
-            </p>
+            <h3 className="mb-3 tracking-wide text-white">CONTACT</h3>
+            <ul className="space-y-2 text-sm">
+              <li>Dhaka, Bangladesh</li>
+              <li>support@drivefleet.com</li>
+              <li>+880 1700 000 000</li>
+            </ul>
+          </div>
 
-            <div className="flex items-center bg-gray-800 px-4 py-3">
-              <input
-                type="email"
-                placeholder="Enter email"
-                className="bg-transparent outline-none flex-1 text-sm"
-              />
-              <span className="text-white text-lg">↗</span>
+          <div>
+            <h3 className="mb-3 tracking-wide text-white">QUICK LINKS</h3>
+            <ul className="space-y-2">
+              <li><Link href="/">Home</Link></li>
+              <li><Link href="/cars">Explore Cars</Link></li>
+              <li><Link href="/add-car">Add Car</Link></li>
+              <li><Link href="/my-bookings">My Bookings</Link></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="mb-3 tracking-wide text-white">SUPPORT</h3>
+            <ul className="space-y-2">
+              <li>Help Center</li>
+              <li>Rental Policy</li>
+              <li>Privacy Policy</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="mb-3 tracking-wide text-white">SOCIAL</h3>
+            <div className="flex gap-5 text-lg text-white">
+              <span>X</span>
+              <span>in</span>
+              <span>f</span>
             </div>
           </div>
-
-          {/* Quick Links */}
-          <div>
-            <h3 className="text-white mb-3 tracking-wide">QUICK LINKS</h3>
-            <ul className="space-y-2">
-              <li className="hover:text-white cursor-pointer">Home</li>
-              <li className="hover:text-white cursor-pointer">Destinations</li>
-              <li className="hover:text-white cursor-pointer">My Bookings</li>
-              <li className="hover:text-white cursor-pointer">My Profile</li>
-            </ul>
-          </div>
-
-          {/* Support */}
-          <div>
-            <h3 className="text-white mb-3 tracking-wide">SUPPORT</h3>
-            <ul className="space-y-2">
-              <li className="hover:text-white cursor-pointer">Help Center</li>
-              <li className="hover:text-white cursor-pointer">
-                Terms of Service
-              </li>
-              <li className="hover:text-white cursor-pointer">
-                Privacy Policy
-              </li>
-            </ul>
-          </div>
-
-          {/* Contact */}
-          <div>
-            <h3 className="text-white mb-3 tracking-wide">CONTACT US</h3>
-            <ul className="space-y-2">
-              <li>786 901 1622</li>
-              <li>info@wandarland.com</li>
-            </ul>
-          </div>
         </div>
 
-        {/* Bottom Section */}
-        <div className="border-t border-gray-800 mt-12 pt-6 flex flex-col md:flex-row justify-between items-center">
-          <p className="text-sm">
-            © 2026 Wanderlust. All rights reserved.
-          </p>
-
-          <div className="flex gap-5 mt-4 md:mt-0 text-white text-lg">
-            <span className="cursor-pointer">X</span>
-            <span className="cursor-pointer">in</span>
-            <span className="cursor-pointer">◎</span>
-          </div>
+        <div className="mt-12 flex flex-col items-center justify-between border-t border-slate-800 pt-6 md:flex-row">
+          <p className="text-sm">© 2026 DriveFleet. All rights reserved.</p>
         </div>
       </div>
     </footer>
